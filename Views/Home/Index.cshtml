@@ -1,0 +1,65 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<h1>@ViewBag.WelcomeMessage</h1>
+
+<div class="bug-indicator">
+    🐛 <strong>Accessibility bugs on this page:</strong> Look for missing alt attributes and unlabeled form inputs
+</div>
+
+<div style="margin: 20px 0;">
+    <h2>Our Featured Image</h2>
+    <!-- Accessibility bug: Image without alt attribute -->
+    <!-- FIX NEEDED: Add alt attribute to describe the image content -->
+    <img src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=300&h=200&fit=crop" width="300" height="200" />
+    <p><em>This image is missing proper accessibility attributes!</em></p>
+</div>
+
+<div style="margin: 30px 0;">
+    <h2>Calculator</h2>
+    <p>Test our division calculator (uses the SafeDivide method that needs unit tests):</p>
+    
+    <form asp-controller="Home" asp-action="Calculate" method="post">
+        <div class="form-group">
+            <!-- Accessibility bug: Input without proper label -->
+            <!-- FIX NEEDED: Associate this input with a proper label -->
+            <span>First number:</span>
+            <input type="number" name="numerator" class="form-control" step="any" required />
+        </div>
+        
+        <div class="form-group">
+            <!-- Accessibility bug: Input without proper label -->
+            <!-- FIX NEEDED: Associate this input with a proper label -->
+            <span>Second number:</span>
+            <input type="number" name="denominator" class="form-control" step="any" required />
+        </div>
+        
+        <button type="submit" class="btn">Calculate Division</button>
+    </form>
+    
+    @if (ViewBag.Result != null)
+    {
+        <div class="result">
+            <h3>Calculation Result</h3>
+            @if (ViewBag.Result == null)
+            {
+                <p><strong>Error:</strong> Cannot divide @ViewBag.Numerator by @ViewBag.Denominator (division by zero)</p>
+            }
+            else
+            {
+                <p><strong>@ViewBag.Numerator ÷ @ViewBag.Denominator = @ViewBag.Result</strong></p>
+            }
+        </div>
+    }
+</div>
+
+<div style="margin: 30px 0;">
+    <h2>Performance Test</h2>
+    <p>Try our slow operation to see the performance issue:</p>
+    <a href="/Home/SlowOperation" class="btn">Run Slow Operation</a>
+    
+    <div class="bug-indicator">
+        🐛 <strong>Performance bug:</strong> The slow operation blocks the server thread unnecessarily
+    </div>
+</div>

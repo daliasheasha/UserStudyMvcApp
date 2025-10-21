@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <!-- Package upgrade bug: Simulated with local file (represents Contoso.Strings v1.0.0) -->
+  <!-- In real scenario, this would be: <PackageReference Include="Contoso.Strings" Version="1.0.0" /> -->
+  <!-- When "upgraded" to v2.0.0, the namespace and method signature will change -->
+
+</Project>

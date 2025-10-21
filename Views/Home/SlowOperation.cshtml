@@ -1,0 +1,34 @@
+@{
+    ViewData["Title"] = "Slow Operation";
+}
+
+<h1>Slow Operation Results</h1>
+
+<div class="bug-indicator">
+    🐛 <strong>Performance bug:</strong> This page took 5 seconds to load because of Thread.Sleep in the controller
+</div>
+
+<div class="result">
+    <h2>@ViewBag.Message</h2>
+    <p><strong>Operation completed at:</strong> @ViewBag.CompletedAt</p>
+    
+    <p>This operation used <code>Thread.Sleep(5000)</code> which:</p>
+    <ul>
+        <li>Blocks the server thread for 5 seconds</li>
+        <li>Prevents the server from handling other requests efficiently</li>
+        <li>Creates a poor user experience</li>
+        <li>Wastes server resources</li>
+    </ul>
+    
+    <div style="margin-top: 20px;">
+        <strong>How to fix:</strong>
+        <ul>
+            <li>Use <code>await Task.Delay()</code> instead of <code>Thread.Sleep()</code></li>
+            <li>Make the action method async</li>
+            <li>Consider if the delay is actually necessary</li>
+            <li>For real operations, use proper async database/API calls</li>
+        </ul>
+    </div>
+</div>
+
+<p><a asp-controller="Home" asp-action="Index">← Back to Home</a></p>
